@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>PÓLKA · Plan de Compensación Variable 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Barlow:wght@300;400;600;700;900&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--azul:#1a2e8a;--azulOsc:#0f1d6b;--azulClr:#2340b8;--blanco:#ffffff;--crema:#f5f3ee;--gris:#6b7280;--grisCl:#e8e6e0;--rojo:#e05555;--verde:#2e7d32;--oro:#c8941a;}
+body{background:var(--crema);font-family:'Barlow',system-ui,sans-serif;color:var(--azulOsc);max-width:800px;margin:0 auto;padding-bottom:60px;}
+.header{background:var(--azul);padding:40px 32px 32px;color:var(--blanco);}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;}
+.marca{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;letter-spacing:3px;text-transform:uppercase;}
+.header-badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:4px;padding:6px 14px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.8);}
+.header-titulo{font-family:'Playfair Display',serif;font-size:42px;font-weight:900;line-height:1.1;margin-bottom:8px;}
+.header-titulo em{color:var(--oro);font-style:italic;}
+.header-sub{font-size:14px;font-weight:300;color:rgba(255,255,255,0.65);letter-spacing:1px;}
+.resumen{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--azulOsc);border-bottom:4px solid var(--oro);}
+.resumen-box{padding:22px 16px;text-align:center;color:var(--blanco);}
+.r1{background:var(--azulOsc)}.r2{background:var(--azul)}.r3{background:var(--azulClr)}
+.rp{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:10px;}
+.rpct{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;color:var(--oro);margin-bottom:4px;text-transform:uppercase;}
+.rnum{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--blanco);line-height:1;}
+.rsub{font-size:10px;color:rgba(255,255,255,0.4);margin-top:4px;}
+.seccion{padding:32px;border-bottom:1px solid var(--grisCl);}
+.seccion-titulo{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.sn{background:var(--azul);color:var(--blanco);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:2px;padding:4px 10px;border-radius:3px;}
+.sh2{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--azulOsc);}
+.pl{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;margin-top:24px;}
+.pl:first-of-type{margin-top:0;}
+.plg{background:var(--azulOsc);color:var(--blanco);}
+.plr{background:var(--azul);color:var(--blanco);}
+.plc{background:var(--oro);color:var(--blanco);}
+.tw{background:var(--blanco);border:1px solid var(--grisCl);border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.th{background:var(--azul);display:grid;grid-template-columns:2fr 1.2fr 0.8fr 1fr;padding:10px 16px;}
+.th span{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.7);}
+.tr{display:grid;grid-template-columns:2fr 1.2fr 0.8fr 1fr;padding:13px 16px;border-bottom:1px solid var(--grisCl);align-items:center;}
+.tr:last-child{border-bottom:none;}
+.tr:nth-child(even){background:var(--crema);}
+.tr.tramo{background:#f0f4ff;}
+.ti{font-size:13px;font-weight:700;color:var(--azulOsc);}
+.ti.tramo-label{color:var(--azulClr);}
+.to{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--verde);}
+.tp{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--gris);font-weight:600;}
+.tb{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--azul);}
+.tt{display:grid;grid-template-columns:2fr 1.2fr 0.8fr 1fr;padding:12px 16px;background:var(--azulOsc);align-items:center;}
+.tt span{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.55);}
+.tt .tn{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--oro);letter-spacing:0;text-transform:none;}
+.tramo-info{background:#e8eeff;border-left:3px solid var(--azulClr);padding:10px 14px;font-size:12px;color:var(--azulOsc);line-height:1.5;margin-bottom:14px;border-radius:0 4px 4px 0;}
+.ejemplo{background:var(--blanco);border:1px solid var(--grisCl);border-left:4px solid var(--oro);border-radius:8px;padding:20px;margin-top:20px;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.et{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--oro);margin-bottom:14px;}
+.er{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--grisCl);font-size:13px;}
+.er:last-of-type{border-bottom:none;}
+.ei{color:var(--gris);}
+.eres{display:flex;align-items:center;gap:8px;}
+.etag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:3px;}
+.ok{background:#e8f5e9;color:var(--verde);}
+.ko{background:#ffebee;color:var(--rojo);}
+.eimp{font-weight:700;color:var(--azulOsc);font-family:'Barlow Condensed',sans-serif;font-size:15px;}
+.etotal{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;margin-top:8px;border-top:2px solid var(--azulOsc);}
+.etl{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--azulOsc);}
+.etn{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--azul);}
+.regla{background:var(--blanco);border:1px solid var(--grisCl);border-radius:8px;padding:20px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,0.06);display:flex;gap:16px;align-items:flex-start;}
+.rn{color:var(--blanco);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rt{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--azulOsc);margin-bottom:6px;}
+.rd{font-size:13px;color:var(--gris);line-height:1.6;}
+.rd strong{color:var(--azulOsc);}
+.ob{background:var(--blanco);border:1px solid var(--grisCl);border-left:4px solid var(--azul);border-radius:8px;padding:20px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.ol{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--azul);margin-bottom:6px;}
+.of{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--azulOsc);margin-bottom:6px;}
+.od{font-size:12px;color:var(--gris);line-height:1.5;}
+.pend{background:#fffbe6;border:1px solid #f0d060;border-radius:8px;padding:16px 20px;margin-bottom:12px;font-size:13px;color:var(--azulOsc);line-height:1.6;}
+.pend strong{color:#7a6000;}
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.cb{background:var(--blanco);border:1px solid var(--grisCl);border-radius:8px;padding:14px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.cd{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--azul);line-height:1;margin-bottom:6px;}
+.cl{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gris);margin-bottom:6px;}
+.cc{font-size:11px;color:var(--azulOsc);line-height:1.4;}
+.footer{background:var(--azulOsc);color:rgba(255,255,255,0.5);text-align:center;padding:20px;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;}
+.footer span{color:var(--oro);}
+@media(max-width:600px){
+  .header{padding:24px 16px 20px;}.header-titulo{font-size:28px;}
+  .seccion{padding:20px 14px;}.resumen{grid-template-columns:1fr;}
+  .th,.tr,.tt{grid-template-columns:1.5fr 1fr 0.5fr 0.8fr;padding:10px;}
+  .ti{font-size:11px;}.cal{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="marca">PÓLKA</div>
+    <div class="header-badge">Confidencial · 2026</div>
+  </div>
+  <div class="header-titulo">Plan de <em>Compensación</em> Variable</div>
+  <div class="header-sub">Gerente · Encargada de Turno · Responsable de Cocina · San Sebastián</div>
+</div>
+
+<!-- RESUMEN -->
+<div class="resumen">
+  <div class="resumen-box r1">
+    <div class="rp">Gerente</div>
+    <div class="rpct">Bonus máximo mensual</div>
+    <div class="rnum">420€</div>
+    <div class="rsub">/ mes si todo OK</div>
+  </div>
+  <div class="resumen-box r2">
+    <div class="rp">Encargada de Turno</div>
+    <div class="rpct">Bonus máximo mensual</div>
+    <div class="rnum">360€</div>
+    <div class="rsub">/ mes si todo OK</div>
+  </div>
+  <div class="resumen-box r3">
+    <div class="rp">Resp. de Cocina</div>
+    <div class="rpct">Bonus máximo mensual</div>
+    <div class="rnum">340€</div>
+    <div class="rsub">/ mes si todo OK</div>
+  </div>
+</div>
+
+<!-- OBJETIVO FACTURACIÓN -->
+<div class="seccion">
+  <div class="seccion-titulo">
+    <span class="sn">01</span>
+    <span class="sh2">Objetivo de Facturación</span>
+  </div>
+  <div class="ob">
+    <div class="ol">Fórmula de cálculo</div>
+    <div class="of">Facturación año anterior + 5% / +10%</div>
+    <div class="od">El objetivo mensual se calcula tomando la facturación del mismo mes del año anterior. Hay dos tramos: superar el +5% activa el Tramo 1, superar el +10% activa el Tramo 2. Se comunica los primeros 5 días de cada mes. En meses sin histórico comparable, Felix fija el objetivo manualmente.</div>
+  </div>
+  <div class="pend">
+    <strong>📌 Pendiente:</strong> Fijar objetivo de ticket medio. Recomendación: ticket medio actual de Revo +8%. Revisable trimestralmente.
+  </div>
+</div>
+
+<!-- INDICADORES -->
+<div class="seccion">
+  <div class="seccion-titulo">
+    <span class="sn">02</span>
+    <span class="sh2">Indicadores y Pesos del Bonus</span>
+  </div>
+
+  <div class="tramo-info">
+    💡 <strong>Cómo funcionan los tramos de facturación:</strong> Tramo 1 (año ant. +5%) = 50% de ese tramo. Tramo 2 (año ant. +10%) = 100% de ese tramo. Ambos son independientes y acumulables. Si no se llega al +5%, los dos tramos son 0€.
+  </div>
+
+  <!-- GERENTE 420€ -->
+  <div class="pl plg">🎯 Gerente — Bonus máximo: 420€/mes</div>
+  <div class="tw">
+    <div class="th">
+      <span>Indicador</span><span>Objetivo</span><span>Peso</span><span>Bonus máx.</span>
+    </div>
+    <div class="tr tramo">
+      <div class="ti tramo-label">💰 Facturación T1</div>
+      <div class="to">≥ Año ant. +5%</div>
+      <div class="tp">10%</div>
+      <div class="tb">42€</div>
+    </div>
+    <div class="tr tramo">
+      <div class="ti tramo-label">💰 Facturación T2</div>
+      <div class="to">≥ Año ant. +10%</div>
+      <div class="tp">30%</div>
+      <div class="tb">126€</div>
+    </div>
+    <div class="tr">
+      <div class="ti">👥 Labor Cost</div>
+      <div class="to">≤ 35%</div>
+      <div class="tp">25%</div>
+      <div class="tb">105€</div>
+    </div>
+    <div class="tr">
+      <div class="ti">🥩 Food Cost</div>
+      <div class="to">≤ 31%</div>
+      <div class="tp">25%</div>
+      <div class="tb">105€</div>
+    </div>
+    <div class="tr">
+      <div class="ti">🎫 Ticket medio</div>
+      <div class="to">≥ Objetivo</div>
+      <div class="tp">10%</div>
+      <div class="tb">42€</div>
+    </div>
+    <div class="tt">
+      <span>Total</span><span></span><span>100%</span><span class="tn">420€</span>
+    </div>
+  </div>
+
+  <!-- ENCARGADA TURNO 360€ -->
+  <div class="pl plr">⚡ Encargada de Turno — Bonus máximo: 360€/mes</div>
+  <div class="tw">
+    <div class="th">
+      <span>Indicador</span><span>Objetivo</span><span>Peso</span><span>Bonus máx.</span>
+    </div>
+    <div class="tr tramo">
+      <div class="ti tramo-label">💰 Facturación T1</div>
+      <div class="to">≥ Año ant. +5%</div>
+      <div class="tp">10%</div>
+      <div class="tb">36€</div>
+    </div>
+    <div class="tr tramo">
+      <div class="ti tramo-label">💰 Facturación T2</div>
+      <div class="to">≥ Año ant. +10%</div>
+      <div class="tp">25%</div>
+      <div class="tb">90€</div>
+    </div>
+    <div class="tr">
+      <div class="ti">👥 Labor Cost</div>
+      <div class="to">≤ 35%</div>
+      <div class="tp">30%</div>
+      <div class="tb">108€</div>
+    </div>
+    <div class="tr">
+      <div class="ti">🥩 Food Cost</div>
+      <div class="to">≤ 31%</div>
+      <div class="tp">25%</div>
+      <div class="tb">90€</div>
+    </div>
+    <div class="tr">
+      <div class="ti">🎫 Ticket medio</div>
+      <div class="to">≥ Objetivo</div>
+      <div class="tp">10%</div>
+      <div class="tb">36€</div>
+    </div>
+    <div class="tt">
+      <span>Total</span><span></span><span>100%</span><span class="tn">360€</span>
+    </div>
+  </div>
+
+  <!-- RESPONSABLE COCINA 340€ -->
+  <div class="pl plc">👨‍🍳 Responsable de Cocina — Bonus máximo: 340€/mes</div>
+  <div class="tw">
+    <div class="th">
+      <span>Indicador</span><span>Objetivo</span><span>Peso</span><span>Bonus máx.</span>
+    </div>
+    <div class="tr">
+      <div class="ti">🥩 Food Cost</div>
+      <div class="to">≤ 31%</div>
+      <div class="tp">40%</div>
+      <div class="tb">136€</div>
+    </div>
+    <div class="tr">
+      <div class="ti">📉 Mermas</div>
+      <div class="to">≤ umbral semanal</div>
+      <div class="tp">30%</div>
+      <div class="tb">102€</div>
+    </div>
+    <div class="tr">
+      <div class="ti">📦 Inventario día 1</div>
+      <div class="to">Entregado antes día 3</div>
+      <div class="tp">20%</div>
+      <div class="tb">68€</div>
+    </div>
+    <div class="tr">
+      <div class="ti">✅ 0 incidencias APPCC</div>
+      <div class="to">Sin alertas ese mes</div>
+      <div class="tp">10%</div>
+      <div class="tb">34€</div>
+    </div>
+    <div class="tt">
+      <span>Total</span><span></span><span>100%</span><span class="tn">340€</span>
+    </div>
+  </div>
+
+  <!-- EJEMPLO -->
+  <div class="ejemplo">
+    <div class="et">→ Ejemplo real — Gerente en un mes típico</div>
+    <div class="er">
+      <span class="ei">💰 Facturación T1 — llega al +5% (cumple)</span>
+      <div class="eres"><span class="etag ok">OK</span><span class="eimp">42€</span></div>
+    </div>
+    <div class="er">
+      <span class="ei">💰 Facturación T2 — no llega al +10%</span>
+      <div class="eres"><span class="etag ko">KO</span><span class="eimp">0€</span></div>
+    </div>
+    <div class="er">
+      <span class="ei">👥 Labor Cost — 36% (se pasa del objetivo)</span>
+      <div class="eres"><span class="etag ko">KO</span><span class="eimp">0€</span></div>
+    </div>
+    <div class="er">
+      <span class="ei">🥩 Food Cost — 29% (cumple objetivo)</span>
+      <div class="eres"><span class="etag ok">OK</span><span class="eimp">105€</span></div>
+    </div>
+    <div class="er">
+      <span class="ei">🎫 Ticket medio — cumple objetivo</span>
+      <div class="eres"><span class="etag ok">OK</span><span class="eimp">42€</span></div>
+    </div>
+    <div class="etotal">
+      <span class="etl">Bonus ese mes</span>
+      <span class="etn">189€</span>
+    </div>
+  </div>
+</div>
+
+<!-- REGLAS -->
+<div class="seccion">
+  <div class="seccion-titulo">
+    <span class="sn">03</span>
+    <span class="sh2">Reglas del Sistema</span>
+  </div>
+
+  <div class="regla">
+    <div class="rn" style="background:var(--rojo);">1</div>
+    <div>
+      <div class="rt">Puerta de entrada — Facturación mínima</div>
+      <div class="rd">Si la facturación cae más de un <strong>15% por debajo del objetivo mensual</strong>, el bonus queda suspendido ese mes para los tres puestos. El negocio tiene que estar sano para que haya reparto.</div>
+    </div>
+  </div>
+
+  <div class="regla">
+    <div class="rn" style="background:var(--verde);">2</div>
+    <div>
+      <div class="rt">Inventario día 1 — Condición obligatoria</div>
+      <div class="rd">Sin inventario físico realizado y entregado <strong>antes del día 3 del mes siguiente</strong>, el bonus queda bloqueado automáticamente para los tres puestos. <strong>Gerente: responsable de que se haga. Responsable de cocina: ejecuta el conteo físico.</strong></div>
+    </div>
+  </div>
+
+  <div class="regla">
+    <div class="rn" style="background:var(--oro);">3</div>
+    <div>
+      <div class="rt">Sin trampa en costes</div>
+      <div class="rd">Si el Food Cost baja artificialmente — menos pedidos, menos producto, merma no registrada — pero la calidad o disponibilidad de carta cae, <strong>Felix puede anular ese tramo del bonus</strong>. Los números tienen que ser reales y verificables.</div>
+    </div>
+  </div>
+
+  <div class="regla">
+    <div class="rn" style="background:var(--azulClr);">4</div>
+    <div>
+      <div class="rt">Proporcionalidad — Sin todo o nada</div>
+      <div class="rd">Cada indicador se cobra de forma <strong>independiente y proporcional</strong>. Si el Food Cost baja al 28% (por debajo del objetivo del 30%), se cobra el 100% de ese tramo. Si no se cumple, ese tramo es 0€ pero el resto sigue computando.</div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPROMISOS -->
+<div class="seccion">
+  <div class="seccion-titulo">
+    <span class="sn">04</span>
+    <span class="sh2">Lo que PÓLKA pone sobre la mesa</span>
+  </div>
+  <p style="font-size:13px;color:var(--gris);line-height:1.6;margin-bottom:20px;">Este plan no viene solo. La empresa se compromete a proporcionar las herramientas necesarias para que los objetivos sean alcanzables y medibles.</p>
+
+  <div class="regla">
+    <div class="rn" style="background:var(--azul);">🍽️</div>
+    <div>
+      <div class="rt">Actualización de carta</div>
+      <div class="rd">Carta revisada con precios, descripciones y rentabilidad validada. <strong>Sin carta actualizada no se puede exigir ticket medio.</strong></div>
+    </div>
+  </div>
+  <div class="regla">
+    <div class="rn" style="background:var(--azul);">📋</div>
+    <div>
+      <div class="rt">Actualización de menú</div>
+      <div class="rd">Menú del día y menús especiales con margen controlado. Cocina conoce el coste de cada menú antes de servirlo.</div>
+    </div>
+  </div>
+  <div class="regla">
+    <div class="rn" style="background:var(--azul);">⚙️</div>
+    <div>
+      <div class="rt">Sistema Operativo</div>
+      <div class="rd">Checklists, protocolos, fichas de puesto y estándares de servicio documentados y accesibles. <strong>Nadie puede cumplir objetivos sin saber exactamente qué se espera de ella.</strong></div>
+    </div>
+  </div>
+  <div class="regla">
+    <div class="rn" style="background:var(--azul);">📉</div>
+    <div>
+      <div class="rt">Gestión de mermas</div>
+      <div class="rd">Sistema de control de mermas implantado: umbrales por categoría, registro semanal y reporte mensual. Los objetivos se basan en umbrales reales, acordados y revisables.</div>
+    </div>
+  </div>
+  <div class="regla">
+    <div class="rn" style="background:var(--azul);">📦</div>
+    <div>
+      <div class="rt">Inventarios</div>
+      <div class="rd">Plantilla estandarizada, formación en el proceso y acceso a datos históricos. <strong>El inventario es condición del bonus — la empresa garantiza que el proceso está definido y es ejecutable.</strong></div>
+    </div>
+  </div>
+
+  <div style="background:var(--azul);border-radius:8px;padding:20px 24px;margin-top:8px;">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:8px;">El acuerdo es bilateral</div>
+    <div style="font-size:14px;color:var(--blanco);line-height:1.6;">La empresa proporciona las herramientas. El equipo aporta la ejecución. El bonus es la consecuencia natural de que ambas partes cumplan su parte.</div>
+  </div>
+</div>
+
+<!-- CALENDARIO -->
+<div class="seccion">
+  <div class="seccion-titulo">
+    <span class="sn">05</span>
+    <span class="sh2">Calendario Mensual</span>
+  </div>
+  <div class="cal">
+    <div class="cb"><div class="cd">1</div><div class="cl">Inicio mes</div><div class="cc">Inicio conteo de inventario físico</div></div>
+    <div class="cb"><div class="cd">3</div><div class="cl">Límite inventario</div><div class="cc">Inventario entregado a Felix. Sin esto, bonus bloqueado</div></div>
+    <div class="cb"><div class="cd">5</div><div class="cl">Cierre datos</div><div class="cc">Felix valida KPIs en Revo + Mapal</div></div>
+    <div class="cb"><div class="cd">7</div><div class="cl">Comunicación</div><div class="cc">Bonus calculado comunicado a cada persona</div></div>
+    <div class="cb"><div class="cd">10</div><div class="cl">Revisión</div><div class="cc">Reunión 15 min: resultados y objetivos del siguiente mes</div></div>
+    <div class="cb"><div class="cd">15</div><div class="cl">Pago</div><div class="cc">Abono del bonus con la nómina mensual</div></div>
+  </div>
+</div>
+
+<div class="footer">
+  PÓLKA San Sebastián · Zibbibo Hostelería SL · <span>Plan de Compensación Variable 2026</span> · Documento confidencial
+</div>
+
+</body>
+</html>
